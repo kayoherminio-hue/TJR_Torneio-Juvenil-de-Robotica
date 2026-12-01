@@ -156,6 +156,34 @@ def reto(distancia: int):
     motor_e.off()
     motor_d.off()
 
+def estabilizar():
+    for i in range(2):
+        if i == 1:
+            while ir_e.reflected_light_intensity < 10 or ir_d.reflected_light_intensity < 10:
+                motor_e.on(-25)
+                motor_d.on(-25)
+            motor_e.off()
+            motor_d.off()
+
+        e_achou = False
+        d_achou = False
+        while not (e_achou and d_achou):
+            if ir_e.reflected_light_intensity < 10:
+                e_achou = True
+            if ir_d.reflected_light_intensity < 10:
+                d_achou = True
+
+            if e_achou:
+                motor_e.off()
+            else:
+                motor_e.on(35)
+            if d_achou:
+                motor_d.off()
+            else:
+                motor_d.on(35)
+        motor_e.off()
+        motor_d.off()
+
 def resgate(e,d,t):
     global tempo, area, ultimo
     if e < 10 and d < 10 and not area:
@@ -178,10 +206,11 @@ def resgate(e,d,t):
                 dif = (motor_e.position - pe0) - (motor_d.position - pd0)
                 motor_e.on(max(20, min(80, 50 - dif * 1.5)))
                 motor_d.on(max(20, min(80, 50 + dif * 1.5)))
+            estabilizar()
             motor_e.on_for_degrees(-50, 180, block = False)
             motor_d.on_for_degrees(-50, 180, block = True)           
-            motor_e.on_for_degrees(-50, 480, block = False)
-            motor_d.on_for_degrees(50, 480, block = True)
+            motor_e.on_for_degrees(-50, 515, block = False)
+            motor_d.on_for_degrees(50, 515, block = True)
             while ir_e.reflected_light_intensity > 10 and ir_d.reflected_light_intensity > 10:
                 motor_e.on(-50)
                 motor_d.on(-50)

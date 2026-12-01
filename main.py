@@ -103,7 +103,7 @@ while True:
         motor_d.off()
         garra.off()
         break
-
+#TODO ADAPTAR PARA MANOBRAS BLOQUEANTES
     if not soltou and e < 20 and d < 20: 
         if tempo_preto is None:
             tempo_preto = agora()                   
