@@ -1,19 +1,19 @@
 ﻿Medida,log.csv
-Registros,67
-Duração coberta (s),8.9
-Curvas de 90° detectadas,1
-   à direita,1
-   à esquerda,0
+Registros,497
+Duração coberta (s),126.0
+Curvas de 90° detectadas,46
+   à direita,23
+   à esquerda,23
 Episódios de branco,0
 Maior episódio de branco (s),0
 Tempo total em branco (s),0
-Sensor esquerdo no PID: mín / mediana / máx,19 / 35 / 43
-Sensor esquerdo no PID: p5 / p95,26 / 42
-Sensor direito no PID: mín / mediana / máx,18 / 32 / 36
-Sensor direito no PID: p5 / p95,24 / 35
-Erro: maior |erro|,0.155
-Erro: p95 de |erro|,0.097
-Erro: média (viés),0.031
+Sensor esquerdo no PID: mín / mediana / máx,2 / 36 / 58
+Sensor esquerdo no PID: p5 / p95,20 / 42
+Sensor direito no PID: mín / mediana / máx,3 / 37 / 59
+Sensor direito no PID: p5 / p95,16 / 45
+Erro: maior |erro|,0.354
+Erro: p95 de |erro|,0.176
+Erro: média (viés),-0.011
 Voltas PID com |erro| > 0.4 (%),0.0
-Voltas por segundo (estimado),36.7
+Voltas por segundo (estimado),41.7
 Curvas de 90° seguidas de branco,0
