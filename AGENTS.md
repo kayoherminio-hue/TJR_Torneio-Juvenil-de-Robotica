@@ -20,7 +20,7 @@ Diretrizes do projeto para qualquer agente atuando no código do robô seguidor 
 ## Skills dos Agentes Especialistas (`.agents/skills/`)
 
 - `especialista-micropython`: otimização de CPU, I/O `sysfs` e latência de laço no EV3.
-- `pesquisador-seguidor`: pesquisa de técnicas comprovadas de EV3/MicroPython/PID na internet.
+- `pesquisador-seguidor`: pesquisa de técnicas comprovadas de EV3/MicroPython/PID/Seguidor de linha na internet.
 - `especialista-controle`: sintonia PID, suavidade de movimento e acoplamento de velocidade.
 - `especialista-manobras`: curvas de 90°, timeouts de busca e recuperação/alinhamento.
 - `revisor-final-tjr`: validação final das mudanças frente às arenas e regras da TJR.
