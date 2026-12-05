@@ -35,14 +35,14 @@ def linha(n, texto):
 
 
 kp = 675
-kd = 600
+kd = 775 
 ki = 50 
 
 integral = 0
 erro_anterior = 0       
 vel = 65
 tempo_preto = None
-k_d = 1.2
+k_d = 1
 soltou = False
 
 
@@ -92,8 +92,8 @@ while True:
     n_volta += 1                                 
     ramo = 0                                     
 
-
-
+    distancia2 = red.proximity
+    distancia = ultrassonico.distance_centimeters_continuous
 
     e = ir_e.reflected_light_intensity
     d = min(100,ir_d.reflected_light_intensity*k_d)
@@ -103,7 +103,7 @@ while True:
         motor_d.off()
         garra.off()
         break
-#TODO ADAPTAR PARA MANOBRAS BLOQUEANTES
+
     if not soltou and e < 20 and d < 20: 
         if tempo_preto is None:
             tempo_preto = agora()                   
@@ -127,28 +127,19 @@ while True:
         tempo_preto = None
 
     if not soltou: 
-        distancia = ultrassonico.distance_centimeters_continuous
-        if distancia <= 4:
-            distancia2 = red.proximity
-            if distancia2 <= 4:
-                desvio_por_grau()
-            else:
-                pegar()
-            erro_anterior = 0
+        if distancia <= 4 and distancia2 <= 4:
+            desvio_por_grau()
+            erro_anterior = 0 
+            integral = 0  
+        elif distancia <= 4 and distancia2 >= 4:
+            pegar()
+            erro_anterior = 0   
             integral = 0
-
-
-
-
-
-
-  
-
 
         #valor normal é 10 e 20
 
 
-    if d < 5 and e >= 27:
+    if d < 7 and e >= 23:
         ramo = 2                                 
         erro_anterior = 0   
         integral = 0
@@ -161,8 +152,8 @@ while True:
             motor_d.on(-55) 
 
         if agora() - t_giro >= 1.5:
-            motor_e.on_for_degrees(-55,250, block= False)
-            motor_d.on_for_degrees(55,250, block= True)
+            motor_e.on_for_degrees(-55,240, block= False)
+            motor_d.on_for_degrees(55,240, block= True)
             motor_e.on_for_degrees(-55,120, block= False)
             motor_d.on_for_degrees(-55,120, block= True)
             t_aj = agora()
@@ -191,7 +182,7 @@ while True:
             motor_d.on_for_degrees(70,35, block= True)
 
 
-    elif e < 5 and d >= 27:
+    elif e < 7 and d >= 23:
         ramo = 3                                 
         erro_anterior = 0
         integral = 0   
@@ -204,8 +195,8 @@ while True:
             motor_d.on(55) 
 
         if agora() - t_giro >= 1.5:
-            motor_e.on_for_degrees(55,250, block= False)
-            motor_d.on_for_degrees(-55,250, block= True)
+            motor_e.on_for_degrees(55,240, block= False)
+            motor_d.on_for_degrees(-55,240, block= True)
             motor_e.on_for_degrees(-55,120, block= False)
             motor_d.on_for_degrees(-55,120, block= True)
             t_aj = agora()
@@ -245,7 +236,6 @@ while True:
             if e >= 30 and d >= 30:
                 erro = 0
                 integral = 0
-    
             derivada = erro - erro_anterior            
             erro_anterior = erro       
             integral = max(-1,min(1, integral * 0.95 + erro))                
@@ -268,4 +258,4 @@ while True:
     if ramo > 1 or n_volta % 4 == 0:             
         registrar(e, d, ramo)                    
 
-salvar()                                         
+salvar()               
